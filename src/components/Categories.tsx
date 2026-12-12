@@ -1,91 +1,97 @@
+"use client";
+
 import React from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "./ui/MotionPrimitives";
 
 const categories = [
- {
- id: 1,
- title: "Dogs",
- description: "Loyal & energetic companions",
- count: "240+",
- icon: (
- <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0" />
- </svg>
- ),
- emoji: "🐶",
- },
- {
- id: 2,
- title: "Cats",
- description: "Independent & loving companions",
- count: "180+",
- icon: (
- <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.5 19.5l15-15m-15 0l15 15" />
- </svg>
- ),
- emoji: "🐱",
- },
- {
- id: 3,
- title: "Small Pets",
- description: "Little bundles of pure joy",
- count: "95+",
- icon: (
- <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
- </svg>
- ),
- emoji: "🐰",
- },
- {
- id: 4,
- title: "Others",
- description: "Special rescue companions",
- count: "65+",
- icon: (
- <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
- </svg>
- ),
- emoji: "🐾",
- },
+  {
+    id: 1,
+    title: "Dogs",
+    speciesParam: "Dog",
+    description: "Loyal & energetic companions",
+    count: "240+",
+    emoji: "🐶",
+  },
+  {
+    id: 2,
+    title: "Cats",
+    speciesParam: "Cat",
+    description: "Independent & loving companions",
+    count: "180+",
+    emoji: "🐱",
+  },
+  {
+    id: 3,
+    title: "Small Pets",
+    speciesParam: "",
+    description: "Little bundles of pure joy",
+    count: "95+",
+    emoji: "🐰",
+  },
+  {
+    id: 4,
+    title: "Others",
+    speciesParam: "",
+    description: "Special rescue companions",
+    count: "65+",
+    emoji: "🐾",
+  },
 ];
 
 export default function Categories() {
- return (
- <section className="py-10 bg-linear-to-br from-teal-50 to-slate-100 relative overflow-hidden">
- <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-teal-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
- <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-96 h-96 bg-coral-100 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
- <div className="text-center mb-10">
- <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
- Browse by Category
- </h2>
- <p className="text-lg text-slate-600 max-w-2xl mx-auto">
- Find your perfect companion by choosing from our popular categories
- </p>
- </div>
+  return (
+    <section className="relative bg-white py-16 sm:py-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mb-12 text-center">
+          <span className="mb-3 inline-block rounded-full border border-teal-200/80 bg-teal-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800">
+            Explore Categories
+          </span>
+          <h2 className="text-fluid-heading mb-3">Browse by Category</h2>
+          <p className="mx-auto max-w-2xl text-fluid-subheading">
+            Find your perfect companion by choosing from our popular categories
+          </p>
+        </Reveal>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
- {categories.map((category) => (
- <a
- key={category.id}
- href={`/explore?species=${category.title === "Others" || category.title === "Small Pets" ? "" : category.title}`}
- className="group bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-sm hover:shadow-xl hover:border-teal-200 hover:-translate-y-1 transition-all duration-300"
- >
- <div className="w-20 h-20 mx-auto mb-4 bg-teal-50 rounded-2xl flex items-center justify-center text-4xl group-hover:scale-110 transition-transform shadow-inner">
- {category.emoji}
- </div>
- <h3 className="text-xl font-bold text-slate-800 mb-1">{category.title}</h3>
- <p className="text-xs text-slate-500 mb-3">{category.description}</p>
- <span className="inline-block px-3 py-1 bg-teal-100/80 text-teal-800 font-bold text-xs rounded-full">
- {category.count} pets
- </span>
- </a>
- ))}
- </div>
- </div>
- </section>
- );
+        <StaggerContainer className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category) => (
+            <StaggerItem key={category.id}>
+              <Link
+                href={
+                  category.speciesParam
+                    ? `/explore?species=${encodeURIComponent(category.speciesParam)}`
+                    : "/explore"
+                }
+                className="block h-full"
+              >
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  className="editorial-card group flex h-full flex-col items-center p-8 text-center"
+                >
+                  <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-teal-50 text-4xl shadow-inner transition-transform duration-300 group-hover:scale-110">
+                    {category.emoji}
+                  </div>
+                  <h3 className="mb-1 text-xl font-bold text-slate-800">
+                    {category.title}
+                  </h3>
+                  <p className="mb-4 text-xs text-slate-500">
+                    {category.description}
+                  </p>
+                  <span className="mt-auto inline-block rounded-full bg-teal-100/80 px-3 py-1 font-mono text-xs font-bold text-teal-800 transition-colors group-hover:bg-teal-600 group-hover:text-white">
+                    {category.count} pets
+                  </span>
+                </motion.div>
+              </Link>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+    </section>
+  );
 }

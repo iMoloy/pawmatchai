@@ -1,78 +1,92 @@
+"use client";
+
 import React from "react";
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "./ui/MotionPrimitives";
 
 const testimonials = [
- {
- id: 1,
- name: "Sarah Johnson",
- location: "New York, NY",
- image: "https://i.pravatar.cc/150?img=1",
- text: "PawMatch AI helped me find the perfect companion for my family. The AI matching was incredibly accurate!",
- rating: 5,
- },
- {
- id: 2,
- name: "Michael Chen",
- location: "San Francisco, CA",
- image: "https://i.pravatar.cc/150?img=2",
- text: "I was skeptical at first, but the AI recommendations led me to my best friend Luna. Highly recommend!",
- rating: 5,
- },
- {
- id: 3,
- name: "Emma Rodriguez",
- location: "Austin, TX",
- image: "https://i.pravatar.cc/150?img=3",
- text: "The process was seamless and the community was so supportive. Thank you for bringing Max into our lives!",
- rating: 5,
- },
+  {
+    id: 1,
+    name: "Sarah Johnson",
+    location: "New York, NY",
+    image:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200",
+    text: "PawMatch AI helped me find the perfect companion for my family. The AI matching was incredibly accurate!",
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: "Michael Chen",
+    location: "San Francisco, CA",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
+    text: "I was skeptical at first, but the AI recommendations led me to my best friend Luna. Highly recommend!",
+    rating: 5,
+  },
+  {
+    id: 3,
+    name: "Emma Rodriguez",
+    location: "Austin, TX",
+    image:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200",
+    text: "The process was seamless and the community was so supportive. Thank you for bringing Max into our lives!",
+    rating: 5,
+  },
 ];
 
 export default function Testimonials() {
- return (
- <section className="py-10 bg-white">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
- <div className="text-center mb-10">
- <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
- Happy Tails from Adopters
- </h2>
- <p className="text-lg text-slate-600 max-w-2xl mx-auto">
- Hear from families who found their perfect matches
- </p>
- </div>
+  return (
+    <section className="relative border-t border-slate-100 bg-slate-50/70 py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mb-12 text-center">
+          <span className="mb-3 inline-block rounded-full border border-teal-200/80 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800">
+            Community Stories
+          </span>
+          <h2 className="text-fluid-heading mb-3">Happy Tails from Adopters</h2>
+          <p className="mx-auto max-w-2xl text-fluid-subheading">
+            Hear from families who found their perfect matches
+          </p>
+        </Reveal>
 
- <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
- {testimonials.map((testimonial) => (
- <div
- key={testimonial.id}
- className="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-sm"
- >
- <div className="flex items-center mb-6">
- <div className="w-14 h-14 rounded-full bg-slate-300 mr-4 shrink-0">
- <div className="w-full h-full rounded-full bg-teal-200 flex items-center justify-center text-teal-700 font-bold">
- {testimonial.name.charAt(0)}
- </div>
- </div>
- <div>
- <h4 className="font-semibold text-slate-900">
- {testimonial.name}
- </h4>
- <p className="text-sm text-slate-600">
- {testimonial.location}
- </p>
- </div>
- </div>
- <p className="text-slate-700 mb-6">
- &ldquo;{testimonial.text}&rdquo;
- </p>
- <div className="flex">
- {[...Array(testimonial.rating)].map((_, i) => (
- <span key={i} className="text-xl">⭐</span>
- ))}
- </div>
- </div>
- ))}
- </div>
- </div>
- </section>
- );
+        <StaggerContainer className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <StaggerItem key={testimonial.id}>
+              <div className="editorial-card flex h-full flex-col justify-between bg-white p-8">
+                <div>
+                  <div className="mb-6 flex items-center gap-4">
+                    <img
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      className="h-14 w-14 shrink-0 rounded-full border-2 border-teal-200 object-cover shadow-xs"
+                    />
+                    <div>
+                      <h4 className="font-semibold text-slate-900">
+                        {testimonial.name}
+                      </h4>
+                      <p className="text-sm text-slate-600">
+                        {testimonial.location}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mb-6 leading-relaxed text-slate-700">
+                    &ldquo;{testimonial.text}&rdquo;
+                  </p>
+                </div>
+                <div className="flex gap-1">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <span key={i} className="text-xl">
+                      ⭐
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+    </section>
+  );
 }

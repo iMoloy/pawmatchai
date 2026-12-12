@@ -166,7 +166,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         updated[updated.length - 1] = {
           role: "assistant",
           content:
-            "Woof! I'm having trouble connecting right now. Please make sure the backend server is running and try again! 🐾",
+            "Woof! Paws is taking a quick breather right now. Please try sending your message again in a moment! 🐾",
           streaming: false,
         };
         return updated;

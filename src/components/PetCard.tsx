@@ -1,132 +1,188 @@
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface Pet {
- id: string | number;
- name: string;
- breed: string;
- species?: string;
- age: string | number;
- location: string;
- fee?: number | string;
- image?: string;
- sex?: string;
- vaccinated?: boolean;
+  id: string | number;
+  _id?: string;
+  name: string;
+  breed: string;
+  species?: string;
+  age: string | number;
+  location: string;
+  fee?: number | string;
+  image?: string;
+  sex?: string;
+  vaccinated?: boolean;
 }
 
 interface PetCardProps {
- pet: Pet;
- aiReason?: string;
- onLike?: (id: string | number) => void;
- onDislike?: (id: string | number) => void;
+  pet: Pet;
+  aiReason?: string;
+  onLike?: (id: string | number) => void;
+  onDislike?: (id: string | number) => void;
+  isCompared?: boolean;
+  onToggleCompare?: (pet: Pet) => void;
 }
 
-export default function PetCard({ pet, aiReason, onLike, onDislike }: PetCardProps) {
- return (
- <div className={`group bg-white rounded-2xl overflow-hidden border border-slate-200/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col h-full ${aiReason ? 'ring-2 ring-teal-500/30' : ''}`}>
- {/* Image with zoom on hover */}
- <div className="aspect-4/3 bg-slate-100 relative overflow-hidden">
- {pet.image ? (
- <img
- src={pet.image}
- alt={pet.name}
- className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
- />
- ) : (
- <div className="w-full h-full flex items-center justify-center">
- <span className="text-4xl">📷</span>
- </div>
- )}
- 
- {/* Badge (e.g. Sex or Badge) */}
- <div className="absolute top-3 right-3 flex gap-1">
- {pet.sex && (
- <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full shadow-sm ${
- pet.sex === 'Male' ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-pink-50 text-pink-700 border border-pink-200'
- }`}>
- {pet.sex}
- </span>
- )}
- {pet.vaccinated && (
- <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-full shadow-sm">
- Vaccinated
- </span>
- )}
- </div>
- </div>
+export default function PetCard({
+  pet,
+  aiReason,
+  onLike,
+  onDislike,
+  isCompared = false,
+  onToggleCompare,
+}: PetCardProps) {
+  const petId = pet.id || pet._id;
 
- {/* Content */}
- <div className="p-5 flex flex-col grow justify-between">
- <div>
- {/* Breed / Species Tag */}
- <div className="text-xs font-semibold text-teal-600 tracking-wider uppercase mb-1">
- {pet.breed} {pet.species ? `• ${pet.species}` : ''}
- </div>
- 
- {/* Name */}
- <h3 className="text-xl font-bold text-slate-800 mb-2 group-hover:text-teal-700 transition-colors">
- {pet.name}
- </h3>
+  return (
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      className={`editorial-card group flex h-full flex-col overflow-hidden ${
+        aiReason ? "ring-2 ring-teal-500/30" : ""
+      }`}
+    >
+      {/* Image */}
+      <div className="relative aspect-4/3 overflow-hidden bg-slate-100">
+        {pet.image ? (
+          <img
+            src={pet.image}
+            alt={pet.name}
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span className="text-4xl">📷</span>
+          </div>
+        )}
 
- {/* Meta row: Age & Location */}
- <div className="flex items-center gap-2 text-sm text-slate-500 mb-4">
- <span className="flex items-center gap-1">
- <span className="text-xs">🎂</span>
- {typeof pet.age === 'number' ? `${pet.age} ${pet.age === 1 ? 'year' : 'years'}` : pet.age}
- </span>
- <span>•</span>
- <span className="flex items-center gap-1 truncate">
- <span className="text-xs">📍</span>
- {pet.location}
- </span>
- </div>
- </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-slate-900/20 to-transparent" />
 
- {/* AI Reason Blurb */}
- {aiReason && (
- <div className="mt-4 mb-2 p-4 rounded-xl bg-linear-to-r from-teal-50 to-emerald-50 border border-teal-100/50">
- <div className="flex items-start gap-3">
- <span className="text-teal-600 text-lg">✨</span>
- <p className="text-sm text-slate-700 italic leading-relaxed flex-1">
- &quot;{aiReason}&quot;
- </p>
- </div>
- {(onLike || onDislike) && (
- <div className="flex justify-end gap-2 mt-3 pt-3 border-t border-teal-100/50">
- <button 
- onClick={(e) => { e.preventDefault(); onDislike && onDislike(pet.id); }}
- className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors shadow-sm"
- aria-label="Not a good match"
- >
- <span className="text-base">👎</span>
- </button>
- <button 
- onClick={(e) => { e.preventDefault(); onLike && onLike(pet.id); }}
- className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-teal-600 hover:border-teal-200 hover:bg-teal-50 transition-colors shadow-sm"
- aria-label="Good match"
- >
- <span className="text-base">👍</span>
- </button>
- </div>
- )}
- </div>
- )}
+        {/* Compare Toggle Pill (when enabled) */}
+        {onToggleCompare && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              onToggleCompare(pet);
+            }}
+            className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 text-[11px] font-bold shadow-sm backdrop-blur-sm transition-all ${
+              isCompared
+                ? "border-teal-600 bg-teal-600 text-white"
+                : "border-white/70 bg-white/90 text-slate-700 hover:border-teal-300 hover:text-teal-700"
+            }`}
+            aria-label={
+              isCompared ? "Remove from compare" : "Add to compare"
+            }
+          >
+            {isCompared ? "✓ Comparing" : "⚖️ Compare"}
+          </button>
+        )}
 
- {/* Adoption Fee & View Details Button */}
- <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto">
- <div>
- <p className="text-xs text-slate-400 uppercase font-medium">Adoption Fee</p>
- <p className="text-lg font-bold text-teal-800">${pet.fee || '100'}</p>
- </div>
- <Link
- href={`/pets/${pet.id}`}
- className="px-4 py-2.5 bg-linear-to-r from-teal-600 to-emerald-600 text-white border-0 font-semibold text-sm rounded-full hover:from-teal-700 hover:to-emerald-700 hover:shadow-md transition-all duration-200"
- >
- View Details
- </Link>
- </div>
- </div>
- </div>
- );
+        {/* Badges */}
+        <div className="absolute right-3 top-3 flex gap-1">
+          {pet.sex && (
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold shadow-sm backdrop-blur-sm ${
+                pet.sex === "Male"
+                  ? "border-teal-200 bg-teal-50/95 text-teal-700"
+                  : "border-coral-200 bg-coral-50/95 text-coral-600"
+              }`}
+            >
+              {pet.sex}
+            </span>
+          )}
+          {pet.vaccinated && (
+            <span className="rounded-full border border-teal-200 bg-teal-50/95 px-2.5 py-0.5 text-xs font-semibold text-teal-800 shadow-sm backdrop-blur-sm">
+              Vaccinated
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="flex grow flex-col justify-between p-5">
+        <div>
+          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-teal-600">
+            {pet.breed} {pet.species ? `• ${pet.species}` : ""}
+          </div>
+
+          <h3 className="mb-2 text-xl font-bold text-slate-800 transition-colors group-hover:text-teal-700">
+            {pet.name}
+          </h3>
+
+          <div className="mb-4 flex items-center gap-2 text-sm text-slate-500">
+            <span className="flex items-center gap-1">
+              <span className="text-xs">🎂</span>
+              {typeof pet.age === "number"
+                ? `${pet.age} ${pet.age === 1 ? "year" : "years"}`
+                : pet.age}
+            </span>
+            <span>•</span>
+            <span className="flex items-center gap-1 truncate">
+              <span className="text-xs">📍</span>
+              {pet.location}
+            </span>
+          </div>
+        </div>
+
+        {/* AI Reason Blurb */}
+        {aiReason && (
+          <div className="mt-2 mb-3 rounded-xl border border-teal-100/70 bg-linear-to-r from-teal-50 to-slate-50 p-4">
+            <div className="flex items-start gap-3">
+              <span className="text-lg text-teal-600">✨</span>
+              <p className="flex-1 text-sm italic leading-relaxed text-slate-700">
+                &quot;{aiReason}&quot;
+              </p>
+            </div>
+            {(onLike || onDislike) && (
+              <div className="mt-3 flex justify-end gap-2 border-t border-teal-100/60 pt-3">
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onDislike && petId !== undefined) onDislike(petId);
+                  }}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 shadow-sm transition-colors hover:border-coral-200 hover:bg-coral-50 hover:text-coral-500"
+                  aria-label="Not a good match"
+                >
+                  <span className="text-base">👎</span>
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onLike && petId !== undefined) onLike(petId);
+                  }}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 shadow-sm transition-colors hover:border-teal-200 hover:bg-teal-50 hover:text-teal-600"
+                  aria-label="Good match"
+                >
+                  <span className="text-base">👍</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Footer Row */}
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+          <div>
+            <p className="text-xs font-medium uppercase text-slate-400">
+              Adoption Fee
+            </p>
+            <p className="font-mono text-lg font-bold text-teal-800">
+              ${pet.fee || "100"}
+            </p>
+          </div>
+          <Link
+            href={`/pets/${petId}`}
+            className="btn-gradient px-4 py-2.5 text-sm font-semibold"
+          >
+            View Details
+          </Link>
+        </div>
+      </div>
+    </motion.div>
+  );
 }
